@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chrono&mdash;Élan · CITIZEN Timepieces</title>
+  <meta name="description" content="A curated shop of CITIZEN timepieces — chronographs, Eco-Drive, Promaster, and Super Titanium. Live stock, instant search, and a simple cart." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23111' stroke-width='2'/%3E%3Cpath d='M16 9v7l5 3' fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M16 8v8l6 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Chrono<em>Élan</em></span>
+      </a>
+      <nav class="header-nav">
+        <a href="#collection">Collection</a>
+        <a href="#about">Heritage</a>
+      </nav>
+      <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6 5 3H2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Authorised CITIZEN Selection</p>
+      <h1>Time, engineered to endure.</h1>
+      <p class="lede">A curated house of CITIZEN timepieces — from precision chronographs to light-powered Eco-Drive and aerospace-grade Super Titanium. Every reference below is live from stock.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#collection">Browse the collection</a>
+        <a class="btn btn-ghost" href="#about">Our heritage</a>
+      </div>
+      <dl class="hero-stats" id="heroStats"></dl>
+    </div>
+  </section>
+
+  <main id="collection" class="wrap">
+    <div class="collection-head">
+      <h2>The Collection</h2>
+      <p id="resultCount" class="result-count"></p>
+    </div>
+
+    <div class="toolbar">
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input type="search" id="searchInput" placeholder="Search reference or model…" autocomplete="off" />
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="sort">
+        <label for="sortSelect">Sort</label>
+        <select id="sortSelect">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price · low to high</option>
+          <option value="price-desc">Price · high to low</option>
+          <option value="stock-desc">Availability</option>
+          <option value="ref-asc">Reference · A–Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="emptyState" hidden>No timepieces match your search.</p>
+  </main>
+
+  <section id="about" class="about">
+    <div class="wrap about-inner">
+      <div>
+        <h2>Since 1918, a promise of precision.</h2>
+        <p>CITIZEN has spent more than a century advancing the art of the wristwatch — pioneering light-powered Eco-Drive movements, professional Promaster instruments, and the strength of Super Titanium. This shop presents a hand-picked slice of that catalogue, each piece ready to ship from current stock.</p>
+      </div>
+      <ul class="pillars">
+        <li><strong>Eco-Drive</strong><span>Powered by any light. Never needs a battery.</span></li>
+        <li><strong>Super Titanium™</strong><span>Lighter, and up to 5× harder than steel.</span></li>
+        <li><strong>Promaster</strong><span>Professional instruments for air, land and sea.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Chrono<em>Élan</em> — CITIZEN Timepieces</span>
+      <span class="muted">Prices in EUR. Stock live from catalogue. Demonstration storefront.</span>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="drawer-scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Shopping cart">
+    <div class="drawer-head">
+      <h3>Your cart</h3>
+      <button class="icon-btn" id="closeCart" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="cart-total"><span>Total</span><strong id="cartTotal">€0.00</strong></div>
+      <button class="btn btn-primary btn-block" id="checkoutBtn">Checkout</button>
+      <p class="checkout-note" id="checkoutNote" hidden>Thank you — this is a demonstration storefront, so no payment was taken.</p>
+    </div>
+  </aside>
+
+  <script src="assets/products.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
